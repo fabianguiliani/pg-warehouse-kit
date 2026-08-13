@@ -1,0 +1,48 @@
+{
+  "name": "pg-warehouse-kit",
+  "version": "1.0.0",
+  "description": "A layered PostgreSQL analytics warehouse: raw → conformed dimensions → marts, with a checksum-verified migration runner, set-based bulk upserts via unnest, safe materialized-view refresh, and least-privilege roles.",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test \"test/*.test.js\"",
+    "test:integration": "node --test test/integration.test.js",
+    "migrate": "node scripts/migrate.js",
+    "migrate:status": "node scripts/migrate.js --status",
+    "migrate:plan": "node scripts/migrate.js --dry-run"
+  },
+  "keywords": [
+    "postgres",
+    "postgresql",
+    "data-warehouse",
+    "dimensional-modeling",
+    "migrations",
+    "upsert",
+    "materialized-view",
+    "etl",
+    "neon"
+  ],
+  "license": "MIT",
+  "peerDependencies": {
+    "pg": "^8.11.0"
+  },
+  "peerDependenciesMeta": {
+    "pg": {
+      "optional": true
+    }
+  },
+  "files": [
+    "src",
+    "sql",
+    "scripts"
+  ],
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.5.4"
+  }
+}
